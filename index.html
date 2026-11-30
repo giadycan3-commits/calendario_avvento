@@ -38,6 +38,31 @@
   }
   @media (prefers-reduced-motion:reduce) { .door { transition:none; } }
 </style>
+ <head>
+  ...
+  <style>
+    /* Qui c'è già tutto il CSS del calendario */
+
+    .music-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10;
+      padding: 12px 18px;
+      border: 1px solid #d9b86c;
+      border-radius: 30px;
+      background: #123d32;
+      color: #f4e2ad;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .music-button:hover {
+      background: #1d5944;
+    }
+  </style>
 </head>
 <body>
 <main class="calendar" aria-label="Calendario dell'Avvento interattivo">
@@ -100,6 +125,29 @@ const links = [
   "#"  // 24 dicembre
 ];
 
+ <audio id="musicaNatale" loop>
+  <source src="./musica-natale.mp3" type="audio/mpeg">
+  Il tuo browser non supporta la riproduzione audio.
+</audio>
+
+<button id="pulsanteMusica" class="music-button" aria-label="Attiva o disattiva la musica">
+  ♫ Attiva musica
+</button>
+
+<script>
+  const musica = document.getElementById("musicaNatale");
+  const pulsante = document.getElementById("pulsanteMusica");
+
+  pulsante.addEventListener("click", () => {
+    if (musica.paused) {
+      musica.play();
+      pulsante.textContent = "♫ Musica attiva";
+    } else {
+      musica.pause();
+      pulsante.textContent = "♫ Attiva musica";
+    }
+  });
+</script>
 document.querySelectorAll(".door").forEach((door) => {
   const day = Number(door.dataset.day);
   const url = links[day - 1] || "#";
